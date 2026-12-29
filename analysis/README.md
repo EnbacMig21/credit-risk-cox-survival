@@ -68,7 +68,7 @@ Sau 10 năm (120 tháng), khoảng 73,7% khoản vay năm 2015 đã tất toán 
 
 ## Các thông tin giá trị
 
-### Phát hiện 1: Tác động trái chiều giữa rủi ro Quá hạn 90+ và Tất toán sớm
+### Insight 1: Tác động trái chiều giữa rủi ro Quá hạn 90+ và Tất toán sớm
 
 Kết quả ước lượng hai nhánh Cause-Specific Cox PH (M0) trên tập Train 2015 (39.979 khoản, 1.638 ca 90+ và 29.792 ca kết thúc 01/09) chỉ ra rõ từng đòn bẩy tài chính tác động lên hai rủi ro theo các cơ chế hoàn toàn khác nhau:
 
@@ -89,7 +89,7 @@ Kết quả ước lượng hai nhánh Cause-Specific Cox PH (M0) trên tập Tr
 
 ---
 
-### Phát hiện 2: Hiệu quả phân tầng rủi ro vượt trội tại mốc 60 tháng
+### Insight 2: Hiệu quả phân tầng rủi ro vượt trội tại mốc 60 tháng
 
 Trên tập Test 2015 ($N = 9.995$, 2.331.530 cặp so sánh), mô hình M0 đạt C-index động = 0,7414 (`[0,7158; 0,7647]`), vượt mốc Aalen–Johansen hằng ở cả 5 kỳ hạn (BSS tăng dần từ +0,15% tại 12 tháng lên +2,29% tại 60 tháng và +3,15% tại 120 tháng; IPCW PR-AUC tại 60 tháng đạt 0,0762, gấp 2,89 lần tỷ lệ nền 2,63%).
 
@@ -112,7 +112,7 @@ Trên tập Test 2015 ($N = 9.995$, 2.331.530 cặp so sánh), mô hình M0 đ�
 
 ---
 
-### Phát hiện 3: Kiểm định độc lập ngoài mẫu OOT 2016 & Cú sốc vĩ mô COVID-19
+### Insight 3: Kiểm định độc lập ngoài mẫu OOT 2016 & Cú sốc vĩ mô COVID-19
 
 Khi giữ bất biến toàn bộ tham số từ Train 2015 để chấm điểm trên 49.977 khoản vay độc lập của Cohort 2016 (76,78 triệu cặp so sánh), dữ liệu kể một câu chuyện cực kỳ sâu sắc về sự bền vững của thứ hạng rủi ro và độ nhạy với cú sốc vĩ mô:
 
@@ -133,7 +133,7 @@ Khi giữ bất biến toàn bộ tham số từ Train 2015 để chấm điểm
 
 ---
 
-### Phát hiện 4: Cái bẫy tái lấy mẫu trong mất cân bằng dữ liệu
+### Insight 4: Cái bẫy tái lấy mẫu trong mất cân bằng dữ liệu
 
 Dù tỷ lệ biến cố 90+ chỉ là 4,10% ($\text{IR} = 23,41$), quy mô dữ liệu lớn giúp chỉ số EPV đạt 234,0 (vượt xa ngưỡng 10–20 biến cố/biến). Thí nghiệm benchmark kiểm soát chặt chẽ 10 cấu hình (chỉ biến đổi trong Train 2015) phơi bày một kết quả ngược lại với trực giác thông thường của nhiều người làm ML:
 
@@ -161,7 +161,7 @@ Dù tỷ lệ biến cố 90+ chỉ là 4,10% ($\text{IR} = 23,41$), quy mô d�
 
 ---
 
-### Phát hiện 5: Tối ưu ngưỡng quyết định nhạy chi phí
+### Insight 5: Tối ưu ngưỡng quyết định nhạy chi phí
 
 Thay vì làm biến dạng dữ liệu huấn luyện, giải pháp chuẩn mực nhất là giữ nguyên xác suất hiệu chuẩn của M0 và thiết kế ngưỡng cảnh báo $\tau$ theo hàm chi phí bỏ sót ($c_{\text{FN}} : c_{\text{FP}}$) hoặc ngân sách giám sát của ngân hàng:
 
