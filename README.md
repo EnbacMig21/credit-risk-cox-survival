@@ -38,7 +38,7 @@ Tuy nhiên, trong vòng đời thực tế của một khoản vay thế chấp,
 Các mô hình phân loại nhị phân truyền thống (Logistic Regression, XGBoost phân loại trên cửa sổ cố định 12 tháng hoặc 24 tháng) thường gặp 3 hạn chế lớn:
 1. Bỏ qua yếu tố thời gian: Không phân biệt được một khoản vay rơi vào quá hạn ở tháng thứ 12 với khoản vay quá hạn ở tháng thứ 58, dù giá trị dòng tiền và tổn thất dự phòng hoàn toàn khác nhau.
 2. Lãng phí thông tin kiểm duyệt: Buộc phải loại bỏ hoặc gắn nhãn sai lệch các khoản vay chưa đủ thời gian quan sát.
-3. Thiên lệch khi bỏ qua biến cố cạnh tranh: Nếu gộp chung các khoản vay tất toán sớm vào nhóm kiểm duyệt thông thường (ước lượng $1 - S_{\text{KM}}(t)$), xác suất quá hạn tích lũy sẽ bị phóng đại có hệ thống, đặc biệt khi tỷ lệ tất toán sớm trong danh mục lên tới 70%–75%.
+3. Thiên lệch khi bỏ qua biến cố cạnh tranh: Nếu gộp chung các khoản vay tất toán sớm vào nhóm kiểm duyệt thông thường, xác suất quá hạn tích lũy sẽ bị phóng đại có hệ thống, đặc biệt khi tỷ lệ tất toán sớm trong danh mục lên tới 70%–75%.
 
 ---
 
@@ -46,10 +46,10 @@ Các mô hình phân loại nhị phân truyền thống (Logistic Regression, X
 
 Dự án hướng tới 4 mục tiêu trọng tâm, đi từ mô hình toán học đến ra quyết định quản trị rủi ro thực tế:
 
-1. Xây dựng khung mô hình Cox theo nguyên nhân (Cause-Specific Cox PH): Ước lượng đồng thời 2 nhánh nguy cơ (*Quá hạn 90+* và *Tất toán 01/09*) bằng hàm hợp lý bộ phận Efron, kết hợp hazard nền Breslow và đệ quy hàm mũ để tính Hàm xác suất biến cố tích lũy (CIF) bảo toàn tuyệt đối $S_m + F_{1m} + F_{2m} = 1$.
+1. Xây dựng khung mô hình Cox theo nguyên nhân: Ước lượng đồng thời 2 nhánh nguy cơ (*Quá hạn 90+* và *Tất toán 01/09*) bằng hàm hợp lý bộ phận Efron, kết hợp hazard nền Breslow và đệ quy hàm mũ để tính Hàm xác suất biến cố tích lũy (CIF) bảo toàn tuyệt đối $S_m + F_{1m} + F_{2m} = 1$.
 2. Kiểm định nghiêm ngặt trong mẫu & ngoài mẫu độc lập theo thời gian (OOT): Không chỉ kiểm thử trên tập Test 2015 ($N = 9.995$) mà còn khóa toàn bộ tham số để kiểm định trên thế hệ độc lập OOT Cohort 2016 ($N = 49.977$) — giai đoạn chịu trực tiếp cú sốc kinh tế COVID-19 và dịch chuyển lãi suất (PSI = 0,2504).
 3. Kiểm toán & giải bài toán mất cân bằng dữ liệu một cách khoa học: Với tỷ lệ 90+ chỉ chiếm 4,10% (IR = 23,4), thực nghiệm đối chứng toàn diện giữa Weighted Cox, Stratified Undersampling 1:5, Survival-SMOTE 3× (trước & sau hiệu chỉnh nền Breslow) so với tối ưu ngưỡng quyết định hậu kiểm nhạy chi phí (Bayes / Top-k%).
-4. Kể chuyện qua dữ liệu & Đề xuất chính sách: Chuyển hóa các chỉ số thống kê (Hazard Ratio, Lift, Calibration, Cost-sensitive Threshold) thành khuyến nghị hành động cụ thể cho bộ phận thẩm định và giám sát cảnh báo sớm (Early Warning System).
+4. Kể chuyện qua dữ liệu & Đề xuất chính sách: Chuyển hóa các chỉ số thống kê (Hazard Ratio, Lift, Calibration, Cost-sensitive Threshold) thành khuyến nghị hành động cụ thể cho bộ phận thẩm định và giám sát cảnh báo sớm.
 
 ---
 
