@@ -5,7 +5,7 @@ Thư mục này chứa toàn bộ quy trình biến đổi dữ liệu thô cấ
 ## Danh mục nội dung
 - [Nguồn dữ liệu gốc](#nguồn-dữ-liệu-gốc)
 - [Quy trình làm sạch & Gắn nhãn biến cố](#quy-trình-làm-sạch--gắn-nhãn-biến-cố)
-- [Data Dictionary — 7 đặc trưng mô hình & Các trường sống sót chính](#data-dictionary--7-đặc-trưng-mô-hình--các-trường-sống-sót-chính)
+- [Data Dictionary - 7 đặc trưng mô hình & Các trường sống sót chính](#data-dictionary--7-đặc-trưng-mô-hình--các-trường-sống-sót-chính)
 - [Kiểm soát dịch chuyển phân phối (PSI) giữa 2015 và 2016](#kiểm-soát-dịch-chuyển-phân-phối-psi-giữa-2015-và-2016)
 - [Giải thích các script trong thư mục `scripts/`](#giải-thích-các-script-trong-thư-mục-scripts)
 
@@ -18,7 +18,7 @@ Dữ liệu được lấy từ Freddie Mac — Single-Family Loan-Level Dataset
 | Tập dữ liệu | Số khoản vay gốc | Số bản ghi diễn biến tháng | Cửa sổ theo dõi | Số khoản bị loại | Số khoản hợp lệ sau làm sạch |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | Sample 2015 (Train/Test) | 50.000 | 3.467.166 dòng (135 tháng) | 01/2015 – 03/2026 | 26 (24 UPB đầu = 0; 2 đứt quãng) | 49.974 khoản (44 cột) |
-| OOT Cohort 2016 (Ngoài mẫu) | 50.000 | 3.421.458 dòng (126 tháng) | 01/2016 – 06/2026 | 23 (23 UPB đầu = 0; 0 đứt quãng) | 49.977 khoản (44 cột) |
+| OOT Cohort 2016 | 50.000 | 3.421.458 dòng (126 tháng) | 01/2016 – 06/2026 | 23 (23 UPB đầu = 0; 0 đứt quãng) | 49.977 khoản (44 cột) |
 
 > *Lưu ý về dung lượng:* File lịch sử diễn biến gốc `sample_perf_2016.txt` có dung lượng ~385 MB nên không lưu trực tiếp trên GitHub; toàn bộ bảng dữ liệu sạch sau tổng hợp (`cox_analysis_2015.txt`, `cox_analysis_2016.txt` và `cox_split_assignments.txt`) đã được đóng gói đầy đủ tại [`processed/`](./processed/README.md) để người đọc có thể chạy tái lập ngay toàn bộ mô hình và kết quả.
 
