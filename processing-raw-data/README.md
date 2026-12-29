@@ -43,7 +43,7 @@ Dữ liệu được lấy từ Freddie Mac — Single-Family Loan-Level Dataset
 
 ---
 
-## Data Dictionary — 7 đặc trưng mô hình & Các trường sống sót chính
+## Data Dictionary - 7 đặc trưng mô hình & Các trường sống sót chính
 
 ### 1. Bộ 7 đặc trưng đầu vào mô hình Cox (chuẩn hóa thang đo cố định)
 
