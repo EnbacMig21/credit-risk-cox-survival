@@ -13,7 +13,7 @@ Thư mục này chứa toàn bộ quy trình biến đổi dữ liệu thô cấ
 
 ## Nguồn dữ liệu gốc
 
-Dữ liệu được lấy từ Freddie Mac — Single-Family Loan-Level Dataset (*General User Guide, Release 47*), bao gồm 2 tập độc lập theo năm khởi tạo:
+Dữ liệu được lấy từ Freddie Mac - Single-Family Loan-Level Dataset (*General User Guide, Release 47*), bao gồm 2 tập độc lập theo năm khởi tạo:
 
 | Tập dữ liệu | Số khoản vay gốc | Số bản ghi diễn biến tháng | Cửa sổ theo dõi | Số khoản bị loại | Số khoản hợp lệ sau làm sạch |
 | :--- | :---: | :---: | :---: | :---: | :---: |
