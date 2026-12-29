@@ -1,9 +1,5 @@
 # Phân tích kết quả, Kể chuyện qua dữ liệu & Đề xuất chính sách
 
-_Thư mục này chứa toàn bộ kết quả trực quan hóa (`figures/` gồm 7 biểu đồ PNG chất lượng cao và 3 bản PDF vector) cùng 13 bảng dữ liệu tổng hợp đã kiểm chứng (`tables/`, với `verification_checks.json` xác nhận `"all_verified": true`)._
-
-Ta cùng bước vào phần phân tích và kể chuyện qua dữ liệu.
-
 ## Danh mục nội dung
 - [Bối cảnh & Các từ viết tắt](#bối-cảnh--các-từ-viết-tắt)
 - [Tổng quan danh mục & Đường cong sống sót Aalen–Johansen](#tổng-quan-danh-mục--đường-cong-sống-sót-aalenjohansen)
