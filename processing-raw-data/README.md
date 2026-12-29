@@ -1,11 +1,11 @@
 # Thu thập, Tiền xử lý & Làm sạch dữ liệu
 
-Thư mục này chứa toàn bộ quy trình biến đổi dữ liệu thô cấp giao dịch tháng của Freddie Mac thành bảng dữ liệu phân tích sống sót cấp khoản vay (loan-level survival table), đảm bảo nhất quán tuyệt đối giữa hai thế hệ Sample 2015 và OOT Cohort 2016 và không rò rỉ dữ liệu (data leakage).
+Thư mục này chứa toàn bộ quy trình biến đổi dữ liệu thô cấp giao dịch tháng của Freddie Mac thành bảng dữ liệu phân tích sống sót cấp khoản vay, đảm bảo nhất quán tuyệt đối giữa hai thế hệ Sample 2015 và OOT Cohort 2016 và không rò rỉ dữ liệu.
 
 ## Danh mục nội dung
 - [Nguồn dữ liệu gốc](#nguồn-dữ-liệu-gốc)
 - [Quy trình làm sạch & Gắn nhãn biến cố](#quy-trình-làm-sạch--gắn-nhãn-biến-cố)
-- [Data Dictionary — 7 đặc trưng mô hình & Các trường sống sót chính](#data-dictionary--7-đặc-trưng-mô-hình--các-trường-sống-sót-chính)
+- [Data Dictionary - 7 đặc trưng mô hình & Các trường sống sót chính](#data-dictionary--7-đặc-trưng-mô-hình--các-trường-sống-sót-chính)
 - [Kiểm soát dịch chuyển phân phối (PSI) giữa 2015 và 2016](#kiểm-soát-dịch-chuyển-phân-phối-psi-giữa-2015-và-2016)
 - [Giải thích các script trong thư mục `scripts/`](#giải-thích-các-script-trong-thư-mục-scripts)
 
@@ -13,7 +13,7 @@ Thư mục này chứa toàn bộ quy trình biến đổi dữ liệu thô cấ
 
 ## Nguồn dữ liệu gốc
 
-Dữ liệu được lấy từ Freddie Mac — Single-Family Loan-Level Dataset (*General User Guide, Release 47*), bao gồm 2 tập độc lập theo năm khởi tạo:
+Dữ liệu được lấy từ Freddie Mac — Single-Family Loan-Level Dataset, bao gồm 2 tập độc lập theo năm khởi tạo:
 
 | Tập dữ liệu | Số khoản vay gốc | Số bản ghi tháng (Performance) | Cửa sổ theo dõi | Số khoản bị loại | Số khoản hợp lệ sau làm sạch |
 | :--- | :---: | :---: | :---: | :---: | :---: |
