@@ -26,7 +26,7 @@ Thư mục này trình bày toàn bộ nền tảng toán học, mã nguồn th�
 
 ## II. Mô hình Cause-Specific Cox PH (M0 và M5)
 
-Với hai nguyên nhân loại trừ nhau ($k \in \{1, 2\}$), hàm nguy cơ nguyên nhân cụ thể (cause-specific hazard) được biểu diễn dưới dạng bán tham số:
+Với hai nguyên nhân loại trừ nhau ($k \in \{1, 2\}$), hàm nguy cơ nguyên nhân cụ thể được biểu diễn dưới dạng bán tham số:
 
 $$
 h_k(t \mid \mathbf{x}) = h_{0k}(t) \exp\left(\boldsymbol{\beta}_k^\top \mathbf{x}\right), \quad k \in \{1, 2\}
@@ -76,14 +76,14 @@ $$
 - IPCW Brier Score & Brier Skill Score (BSS): Đánh giá độ chính xác xác suất tích lũy $F_1(h \mid \mathbf{x})$ tại 5 mốc $h \in \{12, 24, 36, 60, 120\}$ tháng bằng trọng số nghịch đảo xác suất kiểm duyệt $w_i(h)$ từ Kaplan–Meier kiểm duyệt $\hat{G}(t)$, đối chiếu với mốc Aalen–Johansen hằng ước lượng trên Train 2015.
 - IPCW ROC-AUC, IPCW PR-AUC, Hiệu chuẩn 5 nhóm & Lift: Đo năng lực phân tầng rủi ro thực tế trong môi trường biến cố hiếm.
 
-### 2. Thiết kế Benchmark xử lý mất cân bằng (Leak-Free — chỉ chạy trên Train 2015)
+### 2. Thiết kế Benchmark xử lý mất cân bằng (chỉ chạy trên Train 2015)
 Tất cả 10 cấu hình được đối chiếu công bằng trên cùng Test 2015 và OOT Cohort 2016:
-- M0 (Baseline): Cox tuyến tính 7 biến gốc ($w_i \equiv 1$).
-- M1 (`w+ = 5` & `balanced w+ ≈ 23,41`): Weighted Cox Efron — đánh giá cả 2 biến thể *chưa hiệu chỉnh nền (`raw`)* và *đã hiệu chỉnh lại hazard nền Breslow trên Train gốc (`recal`)*.
+- M0 gốc: Cox tuyến tính 7 biến gốc ($w_i \equiv 1$).
+- M1 (`w+ = 5` & `balanced w+ ≈ 23,41`): Weighted Cox Efron — đánh giá cả 2 biến thể chưa hiệu chỉnh nền (`raw`) và đã hiệu chỉnh lại hazard nền Breslow trên Train gốc (`recal`).
 - M2 (`Undersampling 1:5`): Giữ toàn bộ 1.638 ca 90+, lấy mẫu phân tầng 8.190 ca không 90+ (tổng 9.828 khoản) — `raw` & `recal`.
 - M3 (`Survival-SMOTE 3×`): Nội suy $k = 5$ láng giềng gần nhất tách theo `dti_missing`, sinh thêm 4.914 ca 90+ nhân tạo (tổng 44.893 khoản) — `raw` & `recal`.
 - M5 (`nonlinear_time`): Mô hình mở rộng phi tuyến + tương tác sau tháng 36.
-- Tối ưu ngưỡng quyết định hậu kiểm (Post-hoc Thresholding): Học 8 quy tắc ngưỡng (`0,50`, `F1`, `F2`, `Bayes 10:1 / 20:1 / 30:1`, `Top-10%`, `Top-20%`) trên Train 2015 từ xác suất hiệu chuẩn của M0.
+- Tối ưu ngưỡng quyết định hậu kiểm: Học 8 quy tắc ngưỡng (`0,50`, `F1`, `F2`, `Bayes 10:1 / 20:1 / 30:1`, `Top-10%`, `Top-20%`) trên Train 2015 từ xác suất hiệu chuẩn của M0.
 
 ---
 

@@ -1,4 +1,4 @@
-# Phân tích kết quả, Kể chuyện qua dữ liệu (Insights) & Đề xuất chính sách
+# Phân tích kết quả, Kể chuyện qua dữ liệu & Đề xuất chính sách
 
 _Thư mục này chứa toàn bộ kết quả trực quan hóa (`figures/` gồm 7 biểu đồ PNG chất lượng cao và 3 bản PDF vector) cùng 13 bảng dữ liệu tổng hợp đã kiểm chứng (`tables/`, với `verification_checks.json` xác nhận `"all_verified": true`)._
 
@@ -7,12 +7,12 @@ Ta cùng bước vào phần phân tích và kể chuyện qua dữ liệu.
 ## Danh mục nội dung
 - [Bối cảnh & Các từ viết tắt](#bối-cảnh--các-từ-viết-tắt)
 - [Tổng quan danh mục & Đường cong sống sót Aalen–Johansen](#tổng-quan-danh-mục--đường-cong-sống-sót-aalenjohansen)
-- [Các thông tin giá trị (Key Insights)](#các-thông-tin-giá-trị-key-insights)
-  - [Insight 1: Tác động trái chiều giữa rủi ro Quá hạn 90+ và Tất toán sớm](#insight-1-tác-động-trái-chiều-giữa-rủi-ro-quá-hạn-90-và-tất-toán-sớm)
-  - [Insight 2: Hiệu quả phân tầng rủi ro vượt trội tại mốc 60 tháng (Calibration & Lift)](#insight-2-hiệu-quả-phân-tầng-rủi-ro-vượt-trội-tại-mốc-60-tháng-calibration--lift)
-  - [Insight 3: Kiểm định độc lập ngoài mẫu (OOT 2016) & Cú sốc vĩ mô COVID-19](#insight-3-kiểm-định-độc-lập-ngoài-mẫu-oot-2016--cú-sốc-vĩ-mô-covid-19)
-  - [Insight 4: Cái bẫy tái lấy mẫu trong mất cân bằng dữ liệu (Imbalance Trap)](#insight-4-cái-bẫy-tái-lấy-mẫu-trong-mất-cân-bằng-dữ-liệu-imbalance-trap)
-  - [Insight 5: Tối ưu ngưỡng quyết định nhạy chi phí (Cost-Sensitive Thresholding)](#insight-5-tối-ưu-ngưỡng-quyết-định-nhạy-chi-phí-cost-sensitive-thresholding)
+- [Các thông tin giá trị](#các-thông-tin-giá-trị)
+  - [Phát hiện 1: Tác động trái chiều giữa rủi ro Quá hạn 90+ và Tất toán sớm](#phát-hiện-1-tác-động-trái-chiều-giữa-rủi-ro-quá-hạn-90-và-tất-toán-sớm)
+  - [Phát hiện 2: Hiệu quả phân tầng rủi ro vượt trội tại mốc 60 tháng](#phát-hiện-2-hiệu-quả-phân-tầng-rủi-ro-vượt-trội-tại-mốc-60-tháng)
+  - [Phát hiện 3: Kiểm định độc lập ngoài mẫu OOT 2016 & Cú sốc vĩ mô COVID-19](#phát-hiện-3-kiểm-định-độc-lập-ngoài-mẫu-oot-2016--cú-sốc-vĩ-mô-covid-19)
+  - [Phát hiện 4: Cái bẫy tái lấy mẫu trong mất cân bằng dữ liệu](#phát-hiện-4-cái-bẫy-tái-lấy-mẫu-trong-mất-cân-bằng-dữ-liệu)
+  - [Phát hiện 5: Tối ưu ngưỡng quyết định nhạy chi phí](#phát-hiện-5-tối-ưu-ngưỡng-quyết-định-nhạy-chi-phí)
 - [Đề xuất chính sách quản trị rủi ro tín dụng](#đề-xuất-chính-sách-quản-trị-rủi-ro-tín-dụng)
 
 ---
@@ -70,9 +70,9 @@ Sau 10 năm (120 tháng), khoảng 73,7% khoản vay năm 2015 đã tất toán 
 
 ---
 
-## Các thông tin giá trị (Key Insights)
+## Các thông tin giá trị
 
-### Insight 1: Tác động trái chiều giữa rủi ro Quá hạn 90+ và Tất toán sớm
+### Phát hiện 1: Tác động trái chiều giữa rủi ro Quá hạn 90+ và Tất toán sớm
 
 Kết quả ước lượng hai nhánh Cause-Specific Cox PH (M0) trên tập Train 2015 (39.979 khoản, 1.638 ca 90+ và 29.792 ca kết thúc 01/09) chỉ ra rõ từng đòn bẩy tài chính tác động lên hai rủi ro theo các cơ chế hoàn toàn khác nhau:
 
@@ -93,7 +93,7 @@ Kết quả ước lượng hai nhánh Cause-Specific Cox PH (M0) trên tập Tr
 
 ---
 
-### Insight 2: Hiệu quả phân tầng rủi ro vượt trội tại mốc 60 tháng (Calibration & Lift)
+### Phát hiện 2: Hiệu quả phân tầng rủi ro vượt trội tại mốc 60 tháng
 
 Trên tập Test 2015 ($N = 9.995$, 2.331.530 cặp so sánh), mô hình M0 đạt C-index động = 0,7414 (`[0,7158; 0,7647]`), vượt mốc Aalen–Johansen hằng ở cả 5 kỳ hạn (BSS tăng dần từ +0,15% tại 12 tháng lên +2,29% tại 60 tháng và +3,15% tại 120 tháng; IPCW PR-AUC tại 60 tháng đạt 0,0762, gấp 2,89 lần tỷ lệ nền 2,63%).
 
@@ -116,7 +116,7 @@ Trên tập Test 2015 ($N = 9.995$, 2.331.530 cặp so sánh), mô hình M0 đ�
 
 ---
 
-### Insight 3: Kiểm định độc lập ngoài mẫu (OOT 2016) & Cú sốc vĩ mô COVID-19
+### Phát hiện 3: Kiểm định độc lập ngoài mẫu OOT 2016 & Cú sốc vĩ mô COVID-19
 
 Khi giữ bất biến toàn bộ tham số từ Train 2015 để chấm điểm trên 49.977 khoản vay độc lập của Cohort 2016 (76,78 triệu cặp so sánh), dữ liệu kể một câu chuyện cực kỳ sâu sắc về sự bền vững của thứ hạng rủi ro và độ nhạy với cú sốc vĩ mô:
 
@@ -132,12 +132,12 @@ Khi giữ bất biến toàn bộ tham số từ Train 2015 để chấm điểm
 
 - Thứ hạng rủi ro duy trì bền vững đáng kinh ngạc: C-index của M0 chỉ giảm nhẹ 0,0112 (từ 0,7414 xuống 0,7302 `[0,7189; 0,7387]`). Đáng chú ý, mô hình mở rộng M5 (phi tuyến FICO + tương tác sau tháng 36) phát huy ưu thế rõ rệt trên mẫu lớn khi nâng C-index OOT lên 0,7386 (+0,0085) và BSS 60m lên 2,10%.
 - Phân tầng giữ nguyên sức mạnh: CIF quan sát 60 tháng tăng đơn điệu tuyệt đối qua cả 5 phân vị (`1,05% → 1,78% → 3,40% → 5,33% → 9,80%`), nhóm 5 gấp 9,3 lần nhóm 1 và vẫn gom 45,85% tổng số ca 90+ (Lift = 2,30×; Top 40% gom 70,8%).
-- Cảnh báo dịch chuyển mức nền (Calibration Drift): Cho tới tháng thứ 36, CIF 90+ của hai thế hệ gần như trùng khít (`0,959%` vs `1,007%`). Nhưng ngay khi đại dịch COVID-19 (2020–2021) ập vào đúng tháng thứ 40–55 của Cohort 2016, tỷ lệ quá hạn 90+ vọt lên 4,27% (trong khi mô hình dự báo trung bình 2,53% do mặt bằng lãi suất 2016 thấp hơn, $\text{PSI} = 0,2504$, và mô hình không biết trước cú sốc dịch bệnh).
+- Cảnh báo dịch chuyển mức nền: Cho tới tháng thứ 36, CIF 90+ của hai thế hệ gần như trùng khít (`0,959%` vs `1,007%`). Nhưng ngay khi đại dịch COVID-19 (2020–2021) ập vào đúng tháng thứ 40–55 của Cohort 2016, tỷ lệ quá hạn 90+ vọt lên 4,27% (trong khi mô hình dự báo trung bình 2,53% do mặt bằng lãi suất 2016 thấp hơn, $\text{PSI} = 0,2504$, và mô hình không biết trước cú sốc dịch bệnh).
   - 👉 Bài học cốt lõi: Mô hình Cox với đặc trưng tĩnh lúc khởi tạo rất xuất sắc để xếp hạng & phân tầng danh mục, nhưng khi dùng cho dự báo xác suất tuyệt đối (ví dụ tính dự phòng ECL), bắt buộc phải có cơ chế tái hiệu chuẩn hazard nền định kỳ theo chu kỳ vĩ mô.
 
 ---
 
-### Insight 4: Cái bẫy tái lấy mẫu trong mất cân bằng dữ liệu (Imbalance Trap)
+### Phát hiện 4: Cái bẫy tái lấy mẫu trong mất cân bằng dữ liệu
 
 Dù tỷ lệ biến cố 90+ chỉ là 4,10% ($\text{IR} = 23,41$), quy mô dữ liệu lớn giúp chỉ số EPV đạt 234,0 (vượt xa ngưỡng 10–20 biến cố/biến). Thí nghiệm benchmark kiểm soát chặt chẽ 10 cấu hình (chỉ biến đổi trong Train 2015) phơi bày một kết quả ngược lại với trực giác thông thường của nhiều người làm ML:
 
@@ -148,7 +148,7 @@ Dù tỷ lệ biến cố 90+ chỉ là 4,10% ($\text{IR} = 23,41$), quy mô d�
 
 | Cấu hình mô hình (Test 2015) | C-index | Dự báo 60m TB *(thực tế 2,63%)* | ECE5 (%) | Brier 60m | BSS 60m | PR-AUC 60m | Lift Nhóm 5 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| M0 gốc (Baseline) | 0,7414 | 2,74% | 0,43 | 0,025050 | +2,29% | 0,0762 | 2,43 |
+| M0 gốc | 0,7414 | 2,74% | 0,43 | 0,025050 | +2,29% | 0,0762 | 2,43 |
 | Weighted ($w_+ = 5$) — Chưa HC nền | 0,7414 | 10,20% | 7,57 | 0,032299 | −25,98% | 0,0761 | 2,45 |
 | Weighted ($w_+ = 5$) — Đã HC nền | 0,7414 | 2,75% | 0,49 | 0,025061 | +2,25% | 0,0760 | 2,45 |
 | Weighted (cân bằng $w_+ \approx 23,4$) — Chưa HC | 0,7397 | 23,47% | 20,83 | 0,073699 | −187,47% | 0,0740 | 2,51 |
@@ -165,7 +165,7 @@ Dù tỷ lệ biến cố 90+ chỉ là 4,10% ($\text{IR} = 23,41$), quy mô d�
 
 ---
 
-### Insight 5: Tối ưu ngưỡng quyết định nhạy chi phí (Cost-Sensitive Thresholding)
+### Phát hiện 5: Tối ưu ngưỡng quyết định nhạy chi phí
 
 Thay vì làm biến dạng dữ liệu huấn luyện, giải pháp chuẩn mực nhất là giữ nguyên xác suất hiệu chuẩn của M0 và thiết kế ngưỡng cảnh báo $\tau$ theo hàm chi phí bỏ sót ($c_{\text{FN}} : c_{\text{FP}}$) hoặc ngân sách giám sát của ngân hàng:
 
@@ -195,14 +195,14 @@ Thay vì làm biến dạng dữ liệu huấn luyện, giải pháp chuẩn m�
 
 Dựa trực tiếp trên các kết quả định lượng ở trên, dự án đề xuất 3 nhóm giải pháp hành động cụ thể cho tổ chức tín dụng:
 
-### 1. Thiết lập hệ thống cảnh báo sớm phân tầng (Tiered Early Warning System)
+### 1. Thiết lập hệ thống cảnh báo sớm phân tầng
 - Tầng Đỏ (Top 10% – 13% danh mục, $\hat{F}_1(60) \ge 4,76\%$ theo ngưỡng Bayes 20:1): Áp dụng giám sát chủ động hàng tháng, ưu tiên gọi nhắc thanh toán sớm khi phát sinh dấu hiệu trễ hạn ngắn (30 ngày) và rà soát phương án cơ cấu nợ kịp thời. Nhóm này chỉ chiếm ~13% danh mục nhưng xử lý được hơn 40% rủi ro 90+.
-- Tầng Vàng (Top 13% – 20%, $\hat{F}_1(60) \in [3,93\%, 4,76\%)$): Đưa vào danh sách theo dõi định kỳ hàng quý, kết hợp ưu đãi thanh toán tự động (auto-debit) để phủ gần 50% tổng số ca quá hạn.
-- Tầng Xanh (Nhóm 1 & 2 — 40% an toàn nhất, tỷ lệ 90+ chỉ 0,40%–1,20%): Giảm tối đa chi phí giám sát thủ công, chuyển sang chăm sóc giữ chân khách hàng (retention) nhằm hạn chế rủi ro tất toán sớm / chuyển sang ngân hàng khác ở nhóm dư nợ lớn (UPB cao) và lãi suất cao.
+- Tầng Vàng (Top 13% – 20%, $\hat{F}_1(60) \in [3,93\%, 4,76\%)$): Đưa vào danh sách theo dõi định kỳ hàng quý, kết hợp ưu đãi thanh toán tự động để phủ gần 50% tổng số ca quá hạn.
+- Tầng Xanh (Nhóm 1 & 2 — 40% an toàn nhất, tỷ lệ 90+ chỉ 0,40%–1,20%): Giảm tối đa chi phí giám sát thủ công, chuyển sang chăm sóc giữ chân khách hàng nhằm hạn chế rủi ro tất toán sớm và chuyển sang ngân hàng khác ở nhóm dư nợ lớn (UPB cao) và lãi suất cao.
 
 ### 2. Tối ưu chính sách thẩm định & định giá tín dụng
 - Siết chặt cụm rủi ro kép "FICO thấp + DTI cao + Lãi suất cao": Vì mỗi +1% lãi suất tăng 82,7% hazard 90+ và mỗi +10 điểm % DTI tăng 42,0% hazard 90+ đồng thời khóa khả năng tái cấp vốn của khách hàng, ngân hàng không nên bù đắp rủi ro của nhóm FICO thấp bằng cách đơn thuần tăng mạnh lãi suất cho vay (dễ tạo vòng xoáy vỡ nợ), mà cần kiểm soát chặt trần DTI/CLTV hoặc yêu cầu bảo hiểm thế chấp (`mi_pct`).
-- Quản trị song song rủi ro tất toán sớm (Prepayment Risk): Với những khoản vay có lãi suất ban đầu cao và UPB lớn ($\text{HR}_{01/09} = 1,4064$ và $1,1638$), bộ phận ALCO/Sản phẩm cần chủ động thiết kế gói điều chỉnh lãi suất giữ chân (repricing) khi mặt bằng lãi suất thị trường hạ nhiệt để tránh thất thoát tài sản sinh lời tốt.
+- Quản trị song song rủi ro tất toán sớm: Với những khoản vay có lãi suất ban đầu cao và UPB lớn ($\text{HR}_{01/09} = 1,4064$ và $1,1638$), bộ phận ALCO/Sản phẩm cần chủ động thiết kế gói điều chỉnh lãi suất giữ chân khi mặt bằng lãi suất thị trường hạ nhiệt để tránh thất thoát tài sản sinh lời tốt.
 
 ### 3. Quy chuẩn vận hành & Nâng cấp mô hình định kỳ
 - Không dùng tái lấy mẫu thô trong sản xuất: Giữ nguyên dữ liệu phân phối thật để bảo toàn xác suất hiệu chuẩn, tuyệt đối không triển khai Weighted Cox hay SMOTE chưa hiệu chỉnh nền vào hệ thống chấm điểm xác suất (PD/CIF).

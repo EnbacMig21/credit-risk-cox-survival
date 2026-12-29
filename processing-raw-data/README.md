@@ -5,7 +5,7 @@ Thư mục này chứa toàn bộ quy trình biến đổi dữ liệu thô cấ
 ## Danh mục nội dung
 - [Nguồn dữ liệu gốc](#nguồn-dữ-liệu-gốc)
 - [Quy trình làm sạch & Gắn nhãn biến cố](#quy-trình-làm-sạch--gắn-nhãn-biến-cố)
-- [Data Dictionary - 7 đặc trưng mô hình & Các trường sống sót chính](#data-dictionary--7-đặc-trưng-mô-hình--các-trường-sống-sót-chính)
+- [Data Dictionary — 7 đặc trưng mô hình & Các trường sống sót chính](#data-dictionary--7-đặc-trưng-mô-hình--các-trường-sống-sót-chính)
 - [Kiểm soát dịch chuyển phân phối (PSI) giữa 2015 và 2016](#kiểm-soát-dịch-chuyển-phân-phối-psi-giữa-2015-và-2016)
 - [Giải thích các script trong thư mục `scripts/`](#giải-thích-các-script-trong-thư-mục-scripts)
 
@@ -13,9 +13,9 @@ Thư mục này chứa toàn bộ quy trình biến đổi dữ liệu thô cấ
 
 ## Nguồn dữ liệu gốc
 
-Dữ liệu được lấy từ Freddie Mac — Single-Family Loan-Level Dataset, bao gồm 2 tập độc lập theo năm khởi tạo:
+Dữ liệu được lấy từ Freddie Mac — Single-Family Loan-Level Dataset (*General User Guide, Release 47*), bao gồm 2 tập độc lập theo năm khởi tạo:
 
-| Tập dữ liệu | Số khoản vay gốc | Số bản ghi tháng (Performance) | Cửa sổ theo dõi | Số khoản bị loại | Số khoản hợp lệ sau làm sạch |
+| Tập dữ liệu | Số khoản vay gốc | Số bản ghi diễn biến tháng | Cửa sổ theo dõi | Số khoản bị loại | Số khoản hợp lệ sau làm sạch |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | Sample 2015 (Train/Test) | 50.000 | 3.467.166 dòng (135 tháng) | 01/2015 – 03/2026 | 26 (24 UPB đầu = 0; 2 đứt quãng) | 49.974 khoản (44 cột) |
 | OOT Cohort 2016 (Ngoài mẫu) | 50.000 | 3.421.458 dòng (126 tháng) | 01/2016 – 06/2026 | 23 (23 UPB đầu = 0; 0 đứt quãng) | 49.977 khoản (44 cột) |
@@ -27,7 +27,7 @@ Dữ liệu được lấy từ Freddie Mac — Single-Family Loan-Level Dataset
 ## Quy trình làm sạch & Gắn nhãn biến cố
 
 1. Loại bỏ cột hằng số không mang thông tin: Loại 5 cột hằng số (`amort_type = FRM`, `io_flag = N`, `prepay_penalty = N`, `valuation_method = 7`, `vantage4 = 9999`).
-2. Kiểm tra chất lượng & ngoại lai (Quality Control):
+2. Kiểm tra chất lượng & ngoại lai:
    - Loại bỏ khoản vay có dư nợ gốc ban đầu bằng 0 (`excluded_first_upb_zero`) hoặc có khoảng trống đứt quãng lịch sử tháng (`excluded_history_gap`).
    - Gắn cờ và chuyển về giá trị thiếu đối với các bản ghi ngoại lai ngoài miền hợp lệ (`cltv_outside_range`, `oltv_outside_range`) và lưu riêng cờ `dti_missing` (4.019 khoản ở 2015; 2.527 khoản ở 2016).
    - Không rò rỉ dữ liệu: Giá trị trung vị điền thiếu (`CLTV = 79%`, `DTI = 35%`) được học duy nhất trên tập Train 2015 và áp nguyên sang Test 2015 cũng như OOT Cohort 2016.
@@ -36,7 +36,7 @@ Dữ liệu được lấy từ Freddie Mac — Single-Family Loan-Level Dataset
    - Thời lượng theo dõi: $T_i = M_i^{\text{dừng}} - M_i^{\text{đầu}} > 0$ (đơn vị: tháng).
    - Ba trạng thái kết cục đầu tiên loại trừ nhau:
      - $J_i = 1$ (Quá hạn 90+): Lần đầu ghi nhận quá hạn từ 90 ngày trở lên. Nếu khoản vay vừa đạt 90+ vừa kết thúc trong cùng một tháng (`same_month_event_terminal`), ưu tiên gán $J_i = 1$.
-     - $J_i = 2$ (Biến cố cạnh tranh — Tất toán/Mãn hạn): Khoản vay kết thúc trước khi xảy ra 90+ với mã kết thúc `01` (Prepaid/Matured) hoặc `09` (REO Disposition).
+     - $J_i = 2$ (Biến cố cạnh tranh — Tất toán/Mãn hạn): Khoản vay kết thúc trước khi xảy ra 90+ với mã kết thúc `01` (tất toán/mãn hạn) hoặc `09` (thu hồi/thanh lý tài sản).
      - $J_i = 0$ (Kiểm duyệt phải): Hết cửa sổ quan sát mà chưa xảy ra biến cố nào, hoặc kết thúc hành chính mã `16` / `96`.
 4. Phân chia Train / Test cố định (`split_cox_data.py`):
    - Chia Sample 2015 theo tỷ lệ 80% Train (39.979 khoản, 1.638 ca 90+) / 20% Test (9.995 khoản, 410 ca 90+), phân tầng theo biến cố 90+ với `seed = 42` và lưu cố định trong [`processed/cox_split_assignments.txt`](./processed/cox_split_assignments.txt).
@@ -91,6 +91,6 @@ Dữ liệu được lấy từ Freddie Mac — Single-Family Loan-Level Dataset
 
 - [`preprocess_cox_handover.py`](./scripts/preprocess_cox_handover.py): Pipeline tiền xử lý chuẩn bàn giao cho Sample 2015 (sinh ra `cox_analysis_2015.txt` và `processing_summary_2015.json` kèm 16 bộ kiểm thử chất lượng tự động).
 - [`preprocess_loans.py`](./scripts/preprocess_loans.py): Phiên bản tiền xử lý Sample 2015 trước bước đóng gói bàn giao.
-- [`build_cox_data.py`](./scripts/build_cox_data.py): Tạo bảng sống sót cấp khoản vay từ tệp khởi tạo (origination) và lịch sử tháng (performance).
+- [`build_cox_data.py`](./scripts/build_cox_data.py): Tạo bảng sống sót cấp khoản vay từ tệp khởi tạo và tệp lịch sử diễn biến theo tháng.
 - [`split_cox_data.py`](./scripts/split_cox_data.py): Chia mẫu Train/Test phân tầng theo trạng thái 90+ (80/20, `seed = 42`).
 - [`build_handover_docs.py`](./scripts/build_handover_docs.py): Sinh tài liệu mô tả bảng dữ liệu bàn giao.

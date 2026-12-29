@@ -1,6 +1,6 @@
 # Phân tích rủi ro quá hạn khoản vay thế chấp với mô hình Cox Proportional Hazards & Biến cố cạnh tranh
 
-Sử dụng bộ dữ liệu thực tế cấp khoản vay thế chấp nhà ở của Freddie Mac (*Single-Family Loan-Level Dataset*, gồm gần 100.000 khoản vay và 6,89 triệu bản ghi diễn biến theo tháng across 2 thế hệ 2015–2016), repository này xây dựng quy trình phân tích sống sót (Survival Analysis) hoàn chỉnh để dự báo xác suất lần đầu quá hạn từ 90 ngày trở lên (90+) theo thời gian trong sự hiện diện của biến cố cạnh tranh (tất toán/mãn hạn sớm).
+Sử dụng bộ dữ liệu thực tế cấp khoản vay thế chấp nhà ở của Freddie Mac (Single-Family Loan-Level Dataset, gồm gần 100.000 khoản vay và 6,89 triệu bản ghi diễn biến theo tháng qua 2 thế hệ 2015–2016), repository này xây dựng quy trình phân tích sống sót hoàn chỉnh để dự báo xác suất lần đầu quá hạn từ 90 ngày trở lên (90+) theo thời gian trong sự hiện diện của biến cố cạnh tranh (tất toán hoặc mãn hạn sớm).
 
 Quá trình phân tích bao gồm 6 giai đoạn chính, người đọc có thể truy cập trực tiếp bằng cách nhấn vào từng bước bên dưới:
 
@@ -8,8 +8,8 @@ Quá trình phân tích bao gồm 6 giai đoạn chính, người đọc có th�
 2. [Thu thập & Tiền xử lý dữ liệu](./processing-raw-data/README.md)
 3. [Dữ liệu đã làm sạch & Phân chia Train/Test](./processing-raw-data/processed/README.md)
 4. [Xây dựng mô hình Cox PH, Kiểm định & Benchmark mất cân bằng](./model-formulation/README.md)
-5. [Phân tích kết quả, Kể chuyện qua dữ liệu (Insights) & Đề xuất chính sách](./analysis/README.md)
-6. [Báo cáo học thuật](./report/README.md)
+5. [Phân tích kết quả, Kể chuyện qua dữ liệu & Đề xuất chính sách](./analysis/README.md)
+6. [Báo cáo học thuật & Slide thuyết trình](./report/README.md)
 
 Trong file `README.md` gốc này sẽ trình bày tổng quan bài toán, mục tiêu phân tích, các kết quả nổi bật nhất và hướng dẫn thứ tự đọc từng thư mục trong repository.
 
@@ -31,14 +31,14 @@ Trong quản trị rủi ro tín dụng bán lẻ (đặc biệt với danh mụ
 
 Tuy nhiên, trong vòng đời thực tế của một khoản vay thế chấp, quá hạn 90+ không phải là kết cục duy nhất:
 - Biến cố đích ($J = 1$): Khoản vay lần đầu ghi nhận quá hạn từ 90 ngày trở lên.
-- Biến cố cạnh tranh ($J = 2$): Khoản vay tất toán sớm, tái cấp vốn (refinance) hoặc mãn hạn (mã kết thúc `01/09`) trước khi kịp xảy ra 90+. Một khi khoản vay đã tất toán, xác suất quá hạn 90+ về sau bằng 0.
+- Biến cố cạnh tranh ($J = 2$): Khoản vay tất toán sớm, tái cấp vốn hoặc mãn hạn (mã kết thúc `01/09`) trước khi kịp xảy ra 90+. Một khi khoản vay đã tất toán, xác suất quá hạn 90+ về sau bằng 0.
 - Kiểm duyệt phải ($J = 0$): Kết thúc cửa sổ theo dõi nhưng khoản vay vẫn đang hoạt động bình thường (chưa ghi nhận biến cố nào).
 
 ### Tại sao các mô hình phân loại truyền thống chưa đủ?
 Các mô hình phân loại nhị phân truyền thống (Logistic Regression, XGBoost phân loại trên cửa sổ cố định 12 tháng hoặc 24 tháng) thường gặp 3 hạn chế lớn:
 1. Bỏ qua yếu tố thời gian: Không phân biệt được một khoản vay rơi vào quá hạn ở tháng thứ 12 với khoản vay quá hạn ở tháng thứ 58, dù giá trị dòng tiền và tổn thất dự phòng hoàn toàn khác nhau.
 2. Lãng phí thông tin kiểm duyệt: Buộc phải loại bỏ hoặc gắn nhãn sai lệch các khoản vay chưa đủ thời gian quan sát.
-3. Thiên lệch khi bỏ qua biến cố cạnh tranh: Nếu gộp chung các khoản vay tất toán sớm vào nhóm kiểm duyệt thông thường, xác suất quá hạn tích lũy sẽ bị phóng đại có hệ thống, đặc biệt khi tỷ lệ tất toán sớm trong danh mục lên tới 70%–75%.
+3. Thiên lệch khi bỏ qua biến cố cạnh tranh: Nếu gộp chung các khoản vay tất toán sớm vào nhóm kiểm duyệt thông thường (ước lượng $1 - S_{\text{KM}}(t)$), xác suất quá hạn tích lũy sẽ bị phóng đại có hệ thống, đặc biệt khi tỷ lệ tất toán sớm trong danh mục lên tới 70%–75%.
 
 ---
 
@@ -46,10 +46,10 @@ Các mô hình phân loại nhị phân truyền thống (Logistic Regression, X
 
 Dự án hướng tới 4 mục tiêu trọng tâm, đi từ mô hình toán học đến ra quyết định quản trị rủi ro thực tế:
 
-1. Xây dựng khung mô hình Cox theo nguyên nhân: Ước lượng đồng thời 2 nhánh nguy cơ (*Quá hạn 90+* và *Tất toán 01/09*) bằng hàm hợp lý bộ phận Efron, kết hợp hazard nền Breslow và đệ quy hàm mũ để tính Hàm xác suất biến cố tích lũy (CIF) bảo toàn tuyệt đối $S_m + F_{1m} + F_{2m} = 1$.
+1. Xây dựng khung mô hình Cox theo nguyên nhân (Cause-Specific Cox PH): Ước lượng đồng thời 2 nhánh nguy cơ (*Quá hạn 90+* và *Tất toán 01/09*) bằng hàm hợp lý bộ phận Efron, kết hợp hazard nền Breslow và đệ quy hàm mũ để tính Hàm xác suất biến cố tích lũy (CIF) bảo toàn tuyệt đối $S_m + F_{1m} + F_{2m} = 1$.
 2. Kiểm định nghiêm ngặt trong mẫu & ngoài mẫu độc lập theo thời gian (OOT): Không chỉ kiểm thử trên tập Test 2015 ($N = 9.995$) mà còn khóa toàn bộ tham số để kiểm định trên thế hệ độc lập OOT Cohort 2016 ($N = 49.977$) — giai đoạn chịu trực tiếp cú sốc kinh tế COVID-19 và dịch chuyển lãi suất (PSI = 0,2504).
 3. Kiểm toán & giải bài toán mất cân bằng dữ liệu một cách khoa học: Với tỷ lệ 90+ chỉ chiếm 4,10% (IR = 23,4), thực nghiệm đối chứng toàn diện giữa Weighted Cox, Stratified Undersampling 1:5, Survival-SMOTE 3× (trước & sau hiệu chỉnh nền Breslow) so với tối ưu ngưỡng quyết định hậu kiểm nhạy chi phí (Bayes / Top-k%).
-4. Kể chuyện qua dữ liệu & Đề xuất chính sách: Chuyển hóa các chỉ số thống kê (Hazard Ratio, Lift, Calibration, Cost-sensitive Threshold) thành khuyến nghị hành động cụ thể cho bộ phận thẩm định và giám sát cảnh báo sớm.
+4. Kể chuyện qua dữ liệu & Đề xuất chính sách: Chuyển hóa các chỉ số thống kê như tỷ số nguy cơ, độ tập trung rủi ro, hiệu chuẩn và ngưỡng quyết định thành khuyến nghị hành động cụ thể cho bộ phận thẩm định và giám sát cảnh báo sớm.
 
 ---
 
@@ -75,7 +75,7 @@ Mỗi thư mục đều có kèm một file `README.md` riêng nên được đ�
 
 1. [`processing-raw-data/`](./processing-raw-data/README.md): Mô tả nguồn dữ liệu Freddie Mac, bộ quy tắc làm sạch (từ 6,89 triệu dòng lịch sử tháng xuống bảng sống sót cấp khoản vay 44 cột), Data Dictionary đầy đủ, kiểm tra phân phối PSI và các script tiền xử lý trong `scripts/` cùng dữ liệu sạch trong `processed/`.
 2. [`model-formulation/`](./model-formulation/README.md): Trình bày chi tiết khung toán học (Cause-Specific Cox PH, Efron, Breslow, CIF đệ quy, IPCW Brier, ngưỡng Bayes), script hợp nhất chạy lại toàn bộ thực nghiệm (`run_unified_2015_2016_imbalance.py`), các script từng giai đoạn (`stage-scripts/`) và bảng hệ số đối chiếu `lifelines` (`reference-coefficients/`).
-3. [`analysis/`](./analysis/README.md): Phần quan trọng nhất về mặt phân tích & kể chuyện dữ liệu (Data Storytelling) — tổng hợp toàn bộ 7 biểu đồ trực quan (`figures/`), 13 bảng kết quả đã kiểm chứng (`tables/`), phân tích sâu từng Insight và đề xuất chính sách quản trị rủi ro tín dụng.
+3. [`analysis/`](./analysis/README.md): Phần quan trọng nhất về mặt phân tích & kể chuyện dữ liệu — tổng hợp toàn bộ 7 biểu đồ trực quan (`figures/`), 13 bảng kết quả đã kiểm chứng (`tables/`), phân tích sâu từng phát hiện và đề xuất chính sách quản trị rủi ro tín dụng.
 4. [`report/`](./report/README.md): Chứa toàn văn báo cáo học thuật 50 trang (`Bao_cao_Cox_PH_2026.pdf`) và bộ slide thuyết trình Beamer 36 trang (`Slide_Cox_PH_2026.pdf`).
 
 ### Công nghệ & Thư viện sử dụng
