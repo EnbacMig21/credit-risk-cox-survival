@@ -1,4 +1,4 @@
-# Dữ liệu đã qua xử lý (`processed/`)
+# Dữ liệu đã xử lý (`processed/`)
 
 Thư mục này lưu trữ các tệp dữ liệu sạch sau quy trình tiền xử lý để làm đầu vào trực tiếp cho bước xây dựng và kiểm định mô hình trong [`model-formulation/`](../../model-formulation/README.md).
 
