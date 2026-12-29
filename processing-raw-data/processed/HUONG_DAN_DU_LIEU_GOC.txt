@@ -1,0 +1,31 @@
+MÔ TẢ CÁC FILE DỮ LIỆU TRONG THƯ MỤC 03_DATA/
+==============================================
+
+1. cox_analysis_2015.txt:
+   - Dữ liệu Sample 2015 đã làm sạch (49.974 khoản vay, 44 cột, phân cách "|").
+   - Cửa sổ báo cáo 01/2015--03/2026 (loại 24 khoản UPB đầu = 0 và 2 khoản đứt quãng lịch sử).
+   - Kèm file tóm tắt tiền xử lý: processing_summary_2015.json.
+
+2. cox_split_assignments.txt:
+   - Phân chia cố định Train/Test cho Sample 2015 (seed 42, phân tầng theo biến cố 90+):
+     Train = 39.979 khoản (80%), Test = 9.995 khoản (20%).
+   - Giữ cố định file này để tái lập đúng 100% mọi kết quả.
+
+3. cox_analysis_2016.txt:
+   - Dữ liệu OOT Cohort 2016 đã làm sạch theo đúng quy tắc năm 2015 (49.977 khoản vay, 44 cột).
+   - Cửa sổ báo cáo 01/2016--06/2026 (loại 23 khoản UPB đầu = 0, 0 khoản đứt quãng).
+   - Kèm file tóm tắt tiền xử lý: processing_summary_2016.json.
+
+4. reference_M5_coefficients/ (7 file CSV):
+   - Lưu hệ số mô hình tuyến tính gốc (để kiểm chứng bộ giải Newton--Raphson Efron),
+     hệ số mô hình mở rộng M5 (nonlinear_time), test_metrics.csv, null_brier.csv
+     và calibration_60_linear.csv đối chiếu chéo từ giai đoạn đánh giá cuối.
+
+5. VÌ SAO KHÔNG CHÉP FILE THÔ sample_2016 (~391 MB) VÀO ĐÂY?
+   - Hai file gốc sample_orig_2016.txt (6,3 MB) và sample_perf_2016.txt (384,9 MB)
+     vẫn được giữ nguyên tại thư mục gốc dự án: ../sample_2016/.
+   - Việc giữ riêng bên ngoài giúp gói nộp bài DU_AN_COX_NOP_BAI/ gọn nhẹ (~23 MB).
+   - Nếu cần chạy lại bước tiền xử lý 2016 từ dữ liệu thô, dùng lệnh:
+       python 02_CODE/cac_script_theo_giai_doan/run_unified_2015_2016_imbalance.py --reprocess-2016
+     (Script tự động tìm ../sample_2016/ hoặc 03_DATA/raw_sample_2016/.)
+   - Hai file gốc sample_orig_2015.txt và sample_perf_2015.txt không có sẵn trong gói lưu trữ gốc.

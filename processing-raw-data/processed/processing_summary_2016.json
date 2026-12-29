@@ -1,0 +1,43 @@
+{
+  "input": {
+    "origination_rows": 50000,
+    "performance_rows": 3421458,
+    "first_reporting_month": "201601",
+    "last_reporting_month": "202606",
+    "reporting_month_count": 126
+  },
+  "processing_counts": {
+    "cltv_missing_total": 4,
+    "cltv_outside_range": 4,
+    "oltv_missing_total": 150,
+    "oltv_outside_range": 150,
+    "dti_missing": 2527,
+    "rows": 49977,
+    "events": 2369,
+    "same_month_event_terminal": 23,
+    "entry_age_gt0": 5795,
+    "entry_age_eq1": 3893,
+    "entry_age_ge2": 1902,
+    "reason_terminal_01": 34883,
+    "first_dq_00": 49967,
+    "reason_delinquency_90": 2369,
+    "reason_end_of_observation": 12663,
+    "reason_terminal_96": 55,
+    "excluded_first_upb_zero": 23,
+    "excluded_history_gap": 0,
+    "excluded_total": 23,
+    "first_dq_01": 10,
+    "reason_terminal_16": 6,
+    "reason_terminal_09": 1
+  },
+  "output": {
+    "rows": 49977,
+    "columns": 44,
+    "duration_min": 1,
+    "duration_max": 125,
+    "status_1_90plus": 2369,
+    "status_2_competing_01_09": 34884,
+    "status_0_censored": 12724,
+    "events_90_le60": 2131
+  }
+}

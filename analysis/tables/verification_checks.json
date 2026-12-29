@@ -1,0 +1,49 @@
+{
+  "beta_cox1_max_diff_vs_lifelines": 8.381739746710082e-12,
+  "beta_cox2_max_diff_vs_lifelines": 5.006123432460541e-10,
+  "test2015_c_index_linear": 0.7414225851693952,
+  "test2015_c_index_linear_ci95": [
+    0.7157652399681915,
+    0.764681189290303
+  ],
+  "test2015_c_index_pairs": 2331530,
+  "test2015_c_index_nlt": 0.7475863488782044,
+  "test2015_c_index_nlt_ci95": [
+    0.7276196866306623,
+    0.7680003409945045
+  ],
+  "test2015_max_brier_diff_linear": 4.504036033026182e-14,
+  "test2015_max_brier_diff_nlt": 9.71445146547012e-17,
+  "test2015_cal_max_diff": 0.0,
+  "oot2016_n": 49977,
+  "oot2016_events_le60": 2131,
+  "oot2016_c_index_linear": 0.7301854765164062,
+  "oot2016_c_index_linear_ci95": [
+    0.7189171429129289,
+    0.7386780090669319
+  ],
+  "oot2016_c_index_pairs": 76775919,
+  "oot2016_c_index_nlt": 0.7386465409811637,
+  "oot2016_c_index_nlt_ci95": [
+    0.7267586158302302,
+    0.7474329950763026
+  ],
+  "oot2016_obs_aj60_pct": 4.2688962650213425,
+  "oot2016_pred60_linear_pct": 2.530591248626199,
+  "oot2016_pred60_nlt_pct": 2.5418613876876646,
+  "train_medians": {
+    "dti": 35.0,
+    "cltv": 79.0
+  },
+  "imbalance_train_w_bal": 23.407203907203908,
+  "undersample_n": 9828,
+  "smote_synth_n": 4914,
+  "smote_total_n": 44893,
+  "thresholds_learned_on_train": {
+    "F1": 0.06,
+    "F2": 0.0385,
+    "Top20": 0.03928274689051957,
+    "Top10": 0.053917088180119296
+  },
+  "all_verified": true
+}
