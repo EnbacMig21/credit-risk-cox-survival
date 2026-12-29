@@ -9,7 +9,7 @@ Quá trình phân tích bao gồm 6 giai đoạn chính, người đọc có th�
 3. [Dữ liệu đã làm sạch & Phân chia Train/Test](./processing-raw-data/processed/README.md)
 4. [Xây dựng mô hình Cox PH, Kiểm định & Benchmark mất cân bằng](./model-formulation/README.md)
 5. [Phân tích kết quả, Kể chuyện qua dữ liệu (Insights) & Đề xuất chính sách](./analysis/README.md)
-6. [Báo cáo học thuật & Slide thuyết trình](./report/README.md)
+6. [Báo cáo học thuật](./report/README.md)
 
 Trong file `README.md` gốc này sẽ trình bày tổng quan bài toán, mục tiêu phân tích, các kết quả nổi bật nhất và hướng dẫn thứ tự đọc từng thư mục trong repository.
 
