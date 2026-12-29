@@ -55,7 +55,7 @@ Dự án hướng tới 4 mục tiêu trọng tâm, đi từ mô hình toán h�
 
 ## Tóm tắt kết quả nổi bật
 
-| Hạng mục đánh giá | Test 2015 ($N = 9.995$) | OOT Cohort 2016 ($N = 49.977$) | Ý nghĩa thực tiễn |
+| Hạng mục đánh giá | Test 2015 ($N = 9.995$) | Test 2016 ($N = 49.977$) | Ý nghĩa thực tiễn |
 | :--- | :---: | :---: | :--- |
 | **C-index động — M0 (Tuyến tính 7 biến)** | **0,7414** `[0,7158; 0,7647]` | **0,7302** `[0,7189; 0,7387]` | Xếp hạng rủi ro ổn định trên mẫu độc lập lớn gấp 5 lần |
 | **C-index động — M5 (Phi tuyến + $T > 36$)** | **0,7476** `[0,7276; 0,7680]` | **0,7386** `[0,7268; 0,7474]` | Mở rộng phi tuyến FICO & tương tác thời gian tăng **+0,0085** OOT |
